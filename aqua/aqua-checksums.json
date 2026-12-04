@@ -26,28 +26,28 @@
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/crate-ci/typos/v1.52.2/typos-v1.52.2-aarch64-apple-darwin.tar.gz",
-      "checksum": "B8E7B8B81F28CC808FD763B6D935536E15BA1EF72613BBB6D628B58A891DA7EF",
+      "id": "github_release/github.com/crate-ci/typos/v1.53.0/typos-v1.53.0-aarch64-apple-darwin.tar.gz",
+      "checksum": "A4877E9EC7062DCD4115A65184C31452DBDC59F06E42C81E13A2230710D92717",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/crate-ci/typos/v1.52.2/typos-v1.52.2-aarch64-unknown-linux-musl.tar.gz",
-      "checksum": "F2F54B567F5F4688F000F1BF85C585EE22CCE3B55BEFC9418BCDD4C5ADC16595",
+      "id": "github_release/github.com/crate-ci/typos/v1.53.0/typos-v1.53.0-aarch64-unknown-linux-musl.tar.gz",
+      "checksum": "836DC050BA38F728EC8ED35ECB6D47D2959A8A6A9F22003C2DAC0E08E605F7E6",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/crate-ci/typos/v1.52.2/typos-v1.52.2-x86_64-apple-darwin.tar.gz",
-      "checksum": "2C1E5CD3BE644005D27543D7D83A32DBBA36EB285BC12678818709938A63A988",
+      "id": "github_release/github.com/crate-ci/typos/v1.53.0/typos-v1.53.0-x86_64-apple-darwin.tar.gz",
+      "checksum": "5324D78AD8E0EE0579E515FDFB473C5730B5C76EBBC3DA99832F5C48BD08E3B2",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/crate-ci/typos/v1.52.2/typos-v1.52.2-x86_64-pc-windows-msvc.zip",
-      "checksum": "AB79036832CEA0F2A21AA947731D39512250CC0F7A6A2F6ADD26262738A8CC11",
+      "id": "github_release/github.com/crate-ci/typos/v1.53.0/typos-v1.53.0-x86_64-pc-windows-msvc.zip",
+      "checksum": "275D91F4F695CD26A1F296154E4073FF1EFBBE7EBBDD6D041ED5CD5DD96EBF1B",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/crate-ci/typos/v1.52.2/typos-v1.52.2-x86_64-unknown-linux-musl.tar.gz",
-      "checksum": "3B13D1291281D39D01822E54035636487A7A0F228E70097899B1E33AEB0E7E93",
+      "id": "github_release/github.com/crate-ci/typos/v1.53.0/typos-v1.53.0-x86_64-unknown-linux-musl.tar.gz",
+      "checksum": "E9F7AD767336661A22B4977E929BDB8FEF3D3D1DDB630E0CACE651058E762681",
       "algorithm": "sha256"
     },
     {
