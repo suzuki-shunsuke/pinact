@@ -1,6 +1,6 @@
 module github.com/suzuki-shunsuke/pinact/v5
 
-go 1.27.4
+go 1.27.5
 
 require (
 	github.com/expr-lang/expr v1.18.1
