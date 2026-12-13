@@ -3,7 +3,7 @@ module github.com/suzuki-shunsuke/pinact/v5
 go 1.27.5
 
 require (
-	github.com/expr-lang/expr v1.18.1
+	github.com/expr-lang/expr v1.18.2
 	github.com/fatih/color v1.19.0
 	github.com/github/actions-lockfile/go v0.0.6
 	github.com/goccy/go-yaml v1.19.2
