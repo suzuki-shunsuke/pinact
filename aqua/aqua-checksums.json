@@ -1,28 +1,28 @@
 {
   "checksums": [
     {
-      "id": "github_release/github.com/anchore/syft/v1.57.2/syft_1.57.2_darwin_amd64.tar.gz",
-      "checksum": "73C6100BC43FBCC1C99AED3428D859C6289C4076BE7E296DDE7E427324C15908",
+      "id": "github_release/github.com/anchore/syft/v1.58.0/syft_1.58.0_darwin_amd64.tar.gz",
+      "checksum": "2C9A9B71CC4437E3CF32A4F1FF05867CB4AFC8A8F7FA93EE1DC4DCD6DE632CC4",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/anchore/syft/v1.57.2/syft_1.57.2_darwin_arm64.tar.gz",
-      "checksum": "38AFBCC03A9D9AFAC2D7572432FD2C435E051E03930582EA90F4710FFB515224",
+      "id": "github_release/github.com/anchore/syft/v1.58.0/syft_1.58.0_darwin_arm64.tar.gz",
+      "checksum": "24818BE31C9473AD791E80802412E0942DA8A2747FACB53432B0C3053A699053",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/anchore/syft/v1.57.2/syft_1.57.2_linux_amd64.tar.gz",
-      "checksum": "AD92BD3EC1B94A3DF01D4D0AEC199AFA9C42B72E86DA436FF5F837914D32706B",
+      "id": "github_release/github.com/anchore/syft/v1.58.0/syft_1.58.0_linux_amd64.tar.gz",
+      "checksum": "8BF6B1B9F1CD0B9EACA595F8F4B45F5D2815850A5B0F78D31FAC0023772D24E8",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/anchore/syft/v1.57.2/syft_1.57.2_linux_arm64.tar.gz",
-      "checksum": "8EFE605309C98798E1EE0CFFDCF8C05CA26819B4CD44C0B03650F1E963E9BDB6",
+      "id": "github_release/github.com/anchore/syft/v1.58.0/syft_1.58.0_linux_arm64.tar.gz",
+      "checksum": "3D9C44F7CE58599D3BD81461DFEC1DB79D0DF5590485376831B079896448B1E2",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/anchore/syft/v1.57.2/syft_1.57.2_windows_amd64.zip",
-      "checksum": "0A10E03FFD124C304FD7E7491262DBA2E5F68EB12378B106D7525146675B2E3A",
+      "id": "github_release/github.com/anchore/syft/v1.58.0/syft_1.58.0_windows_amd64.zip",
+      "checksum": "DED1DC54FFA38B527EC49D075AE3725ED1B772582C0388A848CFDAEBBAE73D5F",
       "algorithm": "sha256"
     },
     {
