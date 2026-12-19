@@ -1,2 +1,2 @@
 packages:
-  - name: anchore/syft@v1.57.2
+  - name: anchore/syft@v1.58.0
