@@ -6,7 +6,7 @@ import (
 
 	"github.com/spf13/afero"
 	"github.com/suzuki-shunsuke/pinact/v5/pkg/config"
-	"gopkg.in/yaml.v3"
+	"go.yaml.in/yaml/v4"
 )
 
 // Migrate performs configuration file migration to the latest schema version.
