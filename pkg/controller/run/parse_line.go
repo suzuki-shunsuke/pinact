@@ -16,7 +16,7 @@ import (
 
 var (
 	usesPattern          = regexp.MustCompile(`^( *(?:- +)?['"]?uses['"]? *: +)(['"]?)(.*?)@([^ '"]+)['"]?(?:( +# +(?:tag=)?)(v?\d+[^ ]*)(.*))?`)
-	fullCommitSHAPattern = regexp.MustCompile(`\b[0-9a-f]{40}\b`)
+	fullCommitSHAPattern = regexp.MustCompile(`\b(?:[0-9a-f]{40}|[0-9a-f]{64})\b`) // SHA-1 or SHA-256
 	semverPattern        = regexp.MustCompile(`^v?\d+\.\d+\.\d+[^ ]*$`)
 	shortTagPattern      = regexp.MustCompile(`^v?\d+(\.\d+)?$`)
 )

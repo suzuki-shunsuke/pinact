@@ -133,7 +133,7 @@ func (r *runner) Command(logger *slogutil.Logger, globalFlags *gflag.GlobalFlags
 	fs.BoolVar(&flags.VerifyMinAge, "verify-min-age", false,
 		"Audit every pinned action against the min-age threshold (calls the GitHub API). Auto-enabled when --min-age is set on the CLI")
 	fs.BoolVar(&flags.NoAPI, "no-api", false,
-		"Skip GitHub API calls. Only the syntactic pin check (40-character SHA) is performed")
+		"Skip GitHub API calls. Only the syntactic pin check (full-length commit SHA) is performed")
 	fs.BoolVar(&flags.Check, "check", false,
 		"Alias for --fix=false. For offline check use --fix=false --no-api")
 	fs.BoolVarP(&flags.Update, "update", "u", false, "Update actions to latest versions")
