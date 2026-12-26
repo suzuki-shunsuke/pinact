@@ -179,6 +179,10 @@ func TestController_parseLine(t *testing.T) { //nolint:funlen
 			isErr: true,
 		},
 		{
+			name: "pinned SHA-256",
+			line: "  - uses: actions/checkout@5d318829caffd3a97399f72c377ab5fa308dbae65818ac7fab47ec8191fbe7e7 # v3.5.2",
+		},
+		{
 			name: "multi-space after dash",
 			line: "      -   uses: actions/checkout@v3",
 			exp:  "      -   uses: actions/checkout@8e5e7e5ab8b370d6c329ec480221332ada57f0ab # v3.5.2",
@@ -437,6 +441,10 @@ func TestController_parseLine_noAPI(t *testing.T) {
 			line: "  - uses: actions/checkout@" + sha + " # v3.5.2",
 		},
 		{
+			name: "pinned SHA-256 with version comment is accepted",
+			line: "  - uses: actions/checkout@5d318829caffd3a97399f72c377ab5fa308dbae65818ac7fab47ec8191fbe7e7 # v3.5.2",
+		},
+		{
 			name:    "pinned SHA without version comment is rejected",
 			line:    "  - uses: actions/checkout@" + sha,
 			wantErr: ErrMissingVersionComment,
@@ -639,6 +647,16 @@ func Test_getVersionType(t *testing.T) { //nolint:funlen
 		{
 			name:    "short SHA",
 			version: "abc1234",
+			want:    Other,
+		},
+		{
+			name:    "full SHA-256 commit SHA",
+			version: "5d318829caffd3a97399f72c377ab5fa308dbae65818ac7fab47ec8191fbe7e7",
+			want:    FullCommitSHA,
+		},
+		{
+			name:    "hex string between SHA-1 and SHA-256 length",
+			version: "8e5e7e5ab8b370d6c329ec480221332ada57f0ab8e5e7e5ab8",
 			want:    Other,
 		},
 	}
