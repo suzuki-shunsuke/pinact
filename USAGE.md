@@ -350,7 +350,7 @@ Flags:
   -h, --help                    help for run
   -i, --include strings         A regular expression to fix actions
   -m, --min-age int             Minimum release age threshold in days. Setting this (either via CLI or PINACT_MIN_AGE) implicitly enables --verify-min-age [$PINACT_MIN_AGE]
-      --no-api                  Skip GitHub API calls. Only the syntactic pin check (full-length commit SHA) is performed
+      --no-api                  Skip GitHub API calls. Only the syntactic pin check (40-character SHA) is performed
       --separator string        Separator between version and tag comment
   -u, --update                  Update actions to latest versions
   -v, --verify-comment          Verify that the version comment matches the pinned SHA
