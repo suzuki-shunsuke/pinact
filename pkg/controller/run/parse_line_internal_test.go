@@ -5,6 +5,7 @@ import (
 	"errors"
 	"log/slog"
 	"regexp"
+	"strings"
 	"testing"
 	"time"
 
@@ -179,6 +180,10 @@ func TestController_parseLine(t *testing.T) { //nolint:funlen
 			isErr: true,
 		},
 		{
+			name: "pinned SHA-256",
+			line: "  - uses: actions/checkout@5d318829caffd3a97399f72c377ab5fa308dbae65818ac7fab47ec8191fbe7e7 # v3.5.2",
+		},
+		{
 			name: "multi-space after dash",
 			line: "      -   uses: actions/checkout@v3",
 			exp:  "      -   uses: actions/checkout@8e5e7e5ab8b370d6c329ec480221332ada57f0ab # v3.5.2",
@@ -255,6 +260,7 @@ func TestController_parseLine(t *testing.T) { //nolint:funlen
 func TestController_parseLine_addMissingComment(t *testing.T) { //nolint:funlen
 	t.Parallel()
 	sha := "8e5e7e5ab8b370d6c329ec480221332ada57f0ab"
+	sha256 := "5d318829caffd3a97399f72c377ab5fa308dbae65818ac7fab47ec8191fbe7e7"
 	data := []struct {
 		name    string
 		tags    []*github.RepositoryTag
@@ -273,6 +279,28 @@ func TestController_parseLine_addMissingComment(t *testing.T) { //nolint:funlen
 			},
 			line: "  - uses: actions/checkout@" + sha,
 			exp:  "  - uses: actions/checkout@" + sha + " # v3.5.2",
+		},
+		{
+			name: "SHA-256 - semver tag found",
+			tags: []*github.RepositoryTag{
+				{
+					Name:   new("v3.5.2"),
+					Commit: &github.Commit{SHA: new(sha256)},
+				},
+			},
+			line: "  - uses: actions/checkout@" + sha256,
+			exp:  "  - uses: actions/checkout@" + sha256 + " # v3.5.2",
+		},
+		{
+			name: "SHA-256 - tag exists but for a different SHA",
+			tags: []*github.RepositoryTag{
+				{
+					Name:   new("v3.5.2"),
+					Commit: &github.Commit{SHA: new(strings.Repeat("0", 64))},
+				},
+			},
+			line:    "  - uses: actions/checkout@" + sha256,
+			wantErr: ErrMissingVersionComment,
 		},
 		{
 			name: "only short semver tag exists",
@@ -437,8 +465,17 @@ func TestController_parseLine_noAPI(t *testing.T) {
 			line: "  - uses: actions/checkout@" + sha + " # v3.5.2",
 		},
 		{
+			name: "pinned SHA-256 with version comment is accepted",
+			line: "  - uses: actions/checkout@5d318829caffd3a97399f72c377ab5fa308dbae65818ac7fab47ec8191fbe7e7 # v3.5.2",
+		},
+		{
 			name:    "pinned SHA without version comment is rejected",
 			line:    "  - uses: actions/checkout@" + sha,
+			wantErr: ErrMissingVersionComment,
+		},
+		{
+			name:    "pinned SHA-256 without version comment is rejected",
+			line:    "  - uses: actions/checkout@5d318829caffd3a97399f72c377ab5fa308dbae65818ac7fab47ec8191fbe7e7",
 			wantErr: ErrMissingVersionComment,
 		},
 		{
@@ -639,6 +676,26 @@ func Test_getVersionType(t *testing.T) { //nolint:funlen
 		{
 			name:    "short SHA",
 			version: "abc1234",
+			want:    Other,
+		},
+		{
+			name:    "full SHA-256 commit SHA",
+			version: "5d318829caffd3a97399f72c377ab5fa308dbae65818ac7fab47ec8191fbe7e7",
+			want:    FullCommitSHA,
+		},
+		{
+			name:    "hex string one character shorter than SHA-256",
+			version: strings.Repeat("a", 63),
+			want:    Other,
+		},
+		{
+			name:    "hex string one character longer than SHA-256",
+			version: strings.Repeat("a", 65),
+			want:    Other,
+		},
+		{
+			name:    "hex string between SHA-1 and SHA-256 length",
+			version: "8e5e7e5ab8b370d6c329ec480221332ada57f0ab8e5e7e5ab8",
 			want:    Other,
 		},
 	}
@@ -1205,6 +1262,54 @@ func TestController_parseLine_update_ruleMinAge(t *testing.T) {
 	want := "  - uses: aquaproj/example@2222222222222222222222222222222222222222 # v2.0.0"
 	if got != want {
 		t.Fatalf("rules[].min_age=0 should override cooldown:\n  want %s\n  got  %s", want, got)
+	}
+}
+
+func TestController_finalPinnedSHA(t *testing.T) {
+	t.Parallel()
+	sha1 := "8e5e7e5ab8b370d6c329ec480221332ada57f0ab"
+	sha256 := "5d318829caffd3a97399f72c377ab5fa308dbae65818ac7fab47ec8191fbe7e7"
+	data := []struct {
+		name    string
+		version string
+		newLine string
+		want    string
+	}{
+		{
+			name:    "SHA-1 in the new line",
+			version: "v3",
+			newLine: "  - uses: actions/checkout@" + sha1 + " # v3.5.2",
+			want:    sha1,
+		},
+		{
+			name:    "SHA-256 in the new line",
+			version: "v3",
+			newLine: "  - uses: actions/checkout@" + sha256 + " # v3.5.2",
+			want:    sha256,
+		},
+		{
+			name:    "unchanged SHA-1",
+			version: sha1,
+			want:    sha1,
+		},
+		{
+			name:    "unchanged SHA-256",
+			version: sha256,
+			want:    sha256,
+		},
+		{
+			name:    "no SHA",
+			version: "main",
+		},
+	}
+	for _, d := range data {
+		t.Run(d.name, func(t *testing.T) {
+			t.Parallel()
+			ctrl := &Controller{}
+			if got := ctrl.finalPinnedSHA(&Action{Version: d.version}, d.newLine); got != d.want {
+				t.Fatalf("wanted %q, got %q", d.want, got)
+			}
+		})
 	}
 }
 

@@ -18,7 +18,7 @@ The check reports what needs pinning and exits with a non-zero [exit code](exit_
 
 ## Offline check: `--no-api`
 
-For an offline check (no GitHub API call, only the 40-character SHA syntactic check), add `--no-api`:
+For an offline check (no GitHub API call, only the full-length commit SHA syntactic check), add `--no-api`:
 
 ```sh
 pinact run --fix=false --no-api
