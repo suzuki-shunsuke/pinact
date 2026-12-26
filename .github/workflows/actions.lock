@@ -7,7 +7,6 @@ workflows:
         - 'actions/checkout@v7.0.1'
         - 'suzuki-shunsuke/actionlint-action@v0.2.2'
     '.github/workflows/autofix.yaml': []
-    '.github/workflows/check-commit-signing.yaml': []
     '.github/workflows/release.yaml': []
     '.github/workflows/test.yaml': []
     '.github/workflows/workflow_call_integration_test.yaml':
