@@ -1265,10 +1265,6 @@ func TestController_parseLine_update_ruleMinAge(t *testing.T) {
 	}
 }
 
-// TestController_checkSHAMinAge_boundary verifies that the passive --min-age
-// check returns ErrMinAge when the commit is younger than the cutoff and
-// returns nil when it is older. The mock GitService is reused from
-// github_internal_test.go.
 func TestController_finalPinnedSHA(t *testing.T) {
 	t.Parallel()
 	sha1 := "8e5e7e5ab8b370d6c329ec480221332ada57f0ab"
@@ -1317,6 +1313,10 @@ func TestController_finalPinnedSHA(t *testing.T) {
 	}
 }
 
+// TestController_checkSHAMinAge_boundary verifies that the passive --min-age
+// check returns ErrMinAge when the commit is younger than the cutoff and
+// returns nil when it is older. The mock GitService is reused from
+// github_internal_test.go.
 func TestController_checkSHAMinAge_boundary(t *testing.T) { //nolint:funlen
 	t.Parallel()
 	now := time.Date(2026, 5, 16, 0, 0, 0, 0, time.UTC)
