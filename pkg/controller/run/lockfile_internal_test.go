@@ -253,6 +253,13 @@ func TestLockfileState_checkLockfile(t *testing.T) { //nolint:funlen
 			isHandled: true,
 		},
 		{
+			name:      "unreadable lockfile and pinned by SHA-256",
+			state:     invalid,
+			key:       ".github/workflows/ci.yml",
+			action:    &Action{Name: "actions/checkout", Version: "5d318829caffd3a97399f72c377ab5fa308dbae65818ac7fab47ec8191fbe7e7"},
+			isHandled: true,
+		},
+		{
 			name:      "unreadable lockfile and not pinned",
 			state:     invalid,
 			key:       ".github/workflows/ci.yml",

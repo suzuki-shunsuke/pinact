@@ -286,6 +286,12 @@ func TestController_verifyIfNeeded(t *testing.T) { //nolint:funlen
 	}
 }
 
+// Commit SHAs of an action in a SHA-256 repository.
+const (
+	testSHA256New = "5d318829caffd3a97399f72c377ab5fa308dbae65818ac7fab47ec8191fbe7e7"
+	testSHA256Old = "62a28d1aed484fe14540af7295e0f4d923a92ee738d2ce5f2d6ddad68536ef40"
+)
+
 // newVerifyMockService creates a mock RepositoriesServiceImpl with tag/SHA mappings
 // for verify integration tests.
 func newVerifyMockService() *github.RepositoriesServiceImpl {
@@ -296,6 +302,9 @@ func newVerifyMockService() *github.RepositoriesServiceImpl {
 			},
 			"actions/checkout/v2.7.0": {
 				SHA: "ee0669bd1cc54295c223e0bb666b733df41de1c5",
+			},
+			"sha256/action/v1.1.0": {
+				SHA: testSHA256New,
 			},
 		},
 		Tags: map[string]*github.ListTagsResult{
@@ -312,6 +321,19 @@ func newVerifyMockService() *github.RepositoriesServiceImpl {
 						Commit: &github.Commit{
 							SHA: new("83b7061638ee4956cf7545a6f7efe594e5ad0247"),
 						},
+					},
+				},
+				Response: &github.Response{},
+			},
+			"sha256/action/0": {
+				Tags: []*github.RepositoryTag{
+					{
+						Name:   new("v1.1.0"),
+						Commit: &github.Commit{SHA: new(testSHA256New)},
+					},
+					{
+						Name:   new("v1.0.0"),
+						Commit: &github.Commit{SHA: new(testSHA256Old)},
 					},
 				},
 				Response: &github.Response{},
@@ -405,6 +427,58 @@ func TestController_processLines_verifyMatchingNoChange(t *testing.T) {
 	}
 	if exitCode != ExitCodeOK {
 		t.Errorf("matching SHA/comment should not fail, got exitCode %d", exitCode)
+	}
+}
+
+func TestController_processLines_verifySHA256(t *testing.T) {
+	t.Parallel()
+	data := []struct {
+		name  string
+		fix   bool
+		line  string
+		want  string
+		isErr bool
+	}{
+		{
+			name: "match",
+			line: "    - uses: sha256/action@" + testSHA256New + " # v1.1.0",
+			want: "    - uses: sha256/action@" + testSHA256New + " # v1.1.0",
+		},
+		{
+			name:  "mismatch without Fix",
+			line:  "    - uses: sha256/action@" + testSHA256Old + " # v1.1.0",
+			want:  "    - uses: sha256/action@" + testSHA256Old + " # v1.1.0",
+			isErr: true,
+		},
+		{
+			name: "mismatch with Fix",
+			fix:  true,
+			line: "    - uses: sha256/action@" + testSHA256Old + " # v1.1.0",
+			want: "    - uses: sha256/action@" + testSHA256Old + " # v1.0.0",
+		},
+	}
+	for _, d := range data {
+		t.Run(d.name, func(t *testing.T) {
+			t.Parallel()
+			ctrl := New(newVerifyMockService(), nil, afero.NewMemMapFs(), &config.Config{
+				Separator: " # ",
+			}, &ParamRun{
+				IsVerify: true,
+				Fix:      d.fix,
+				Stderr:   &bytes.Buffer{},
+			})
+			lines := []string{d.line}
+			changed, exitCode := ctrl.processLines(t.Context(), slog.New(slog.DiscardHandler), "test.yml", lines)
+			if wantChanged := d.line != d.want; changed != wantChanged {
+				t.Errorf("changed is %v, wanted %v", changed, wantChanged)
+			}
+			if (exitCode != ExitCodeOK) != d.isErr {
+				t.Errorf("isErr is %v but the exit code is %d", d.isErr, exitCode)
+			}
+			if lines[0] != d.want {
+				t.Errorf("wanted %q, got %q", d.want, lines[0])
+			}
+		})
 	}
 }
 
